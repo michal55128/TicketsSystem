@@ -44,6 +44,7 @@ public function update(Request $request, $id)
 
     return response()->json($ticket);
 }
+
   public function changeStatus(Request $request, $id)
 {
     $ticket = Ticket::findOrFail($id);
@@ -69,6 +70,7 @@ public function update(Request $request, $id)
 
         return response()->json($ticket);
     }
+
     public function search(Request $request)
 {
     $tickets = Ticket::where('assigned_user_id', $request->assigned_user_id)
@@ -83,6 +85,8 @@ public function getOpenTickets()
 {
     return Ticket::where('status', 'open')->get();
 }
+
+
 public function statistics()
 {
     return response()->json([
